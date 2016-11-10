@@ -41,12 +41,13 @@ This is done using the table node3_ip_l3device:
 So a list of stuff that was recently in the ARP tables of a given router can be found with 
 
 
-`select distinct ni3.node_ip, ni3.device_ip, d.dns`
-`from node_ip_l3device ni3`
-`join device d on ni3.device_ip = d.ip `
-`where d.dns ilike 'myrouter'`
-`and ni3.time_last > current_timestamp - '12 hours'::interval`
-`order by 1;`
+    select distinct ni3.node_ip, ni3.device_ip, d.dns
+    from node_ip_l3device ni3
+    join device d on ni3.device_ip = d.ip 
+    where d.dns ilike 'myrouter.example.org'
+    and ni3.time_last > current_timestamp - '12 hours'::interval
+    order by 1;
+
 
 Note that there is currently no GUI support for this feature, as well as no expiry on the table.
 
