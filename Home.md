@@ -7,5 +7,37 @@ Each patch is a separate branch that can be applied to the official source code 
 ## node_ip_l3device
 This patch adds an additional table that tracks the layer 3 device of node_ip entries. In a large network, this was handy to both better understand the structure and generate various reports, e.g. impact of router down situation on the devices/serivces using it as a gateway. 
 
+This is done using the table node3_ip_l3device:
 
+`netdisco=> \d node_ip_l3device`
+             `Table "public.node_ip_l3device"`
+   `Column   |            Type             |   Modifiers`
+`------------+-----------------------------+---------------`
+ `node_mac   | macaddr                     | not null`
+ `node_ip    | inet                        | not null`
+ `device_ip  | inet                        | not null`
+ `time_first | timestamp without time zone | default now()`
+ `time_last  | timestamp without time zone | default now()`
+`Indexes:`
+    `"node_ip_l3device_pkey" PRIMARY KEY, btree (node_mac, node_ip, device_ip)`
+
+`netdisco=> select * from node_ip_l3device limit 3;`
+     `node_mac      |    node_ip     |  device_ip   |         time_first         |         time_last`
+`-------------------+----------------+--------------+----------------------------+----------------------------`
+ `00:01:d7:a0:e7:33 | 172.21.210.204 | 172.18.144.1 | 2016-11-10 10:16:35.484202 | 2016-11-10 11:26:49.803552`
+ `00:0d:ed:ff:b2:21 | 172.21.210.51  | 172.18.144.1 | 2016-11-10 10:16:35.93114  | 2016-11-10 11:26:49.803552`
+ `00:0e:83:12:da:ad | 172.21.210.106 | 172.18.144.1 | 2016-11-10 10:16:35.924564 | 2016-11-10 11:26:49.803552`
+`(3 rows)`
+
+So a list of stuff that was recently in the ARP tables of a given router can be found with 
+
+
+`select distinct ni3.node_ip, ni3.device_ip, d.dns`
+`from node_ip_l3device ni3`
+`join device d on ni3.device_ip = d.ip `
+`where d.dns ilike 'myrouter'`
+`and ni3.time_last > current_timestamp - '12 hours'::interval`
+`order by 1;`
+
+Note that there is currently no GUI support for this feature, as well as no expiry on the table.
 
