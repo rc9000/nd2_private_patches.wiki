@@ -34,7 +34,20 @@ This is done using the table node3_ip_l3device:
     (3 rows)
 
 
+The patch includes a DBIx::Class::Schema object to create it, but it could also be created manually like this:
 
+> CREATE TABLE node_ip_l3device
+> (
+>   node_mac macaddr NOT NULL,
+>   node_ip inet NOT NULL,
+>   device_ip inet NOT NULL,
+>   time_first timestamp without time zone DEFAULT now(),
+>   time_last timestamp without time zone DEFAULT now(),
+>   CONSTRAINT node_ip_l3device_pkey PRIMARY KEY (node_mac, node_ip, device_ip)
+> )
+> WITH (
+>   OIDS=FALSE
+> );
 
 
 
