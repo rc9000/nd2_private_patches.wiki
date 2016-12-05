@@ -72,7 +72,7 @@ This can be used both with or without the above node3_ip_l3device patch, in this
 
  
     # insert or update an arp table entry
-    ~/bin/netdisco-arpcli [-DQ] -i 10.1.4.1 -m 00:18:ff:2a:0e:dd
+    ~/bin/netdisco-arpcli [-DQ] -i 10.1.4.138 -m 00:18:ff:2a:0e:dd
 
     # using node_ip_l3device extension to record l3device
     ~/bin/netdisco-arpcli [-DQ] -i 10.1.4.138 -m 00:18:ff:2a:0e:dd -l 10.1.4.1
