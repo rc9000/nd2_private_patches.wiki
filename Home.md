@@ -64,3 +64,16 @@ Using this table, list of stuff that was recently in the ARP tables of a given r
 
 Note that there is currently no GUI support for this feature, as well as no expiry on the table.
 
+## arpcli
+This patch adds the utility `bin/netdisco-arpcli`, which can be used to manually add entries to node_ip. We've used this to process arp tables in an environment where we couldn't get management access to firewalls. Instead the operators provided regular exports as flat files.
+
+This can be used both with or without the above node3_ip_l3device patch, in this case just omit the `-l` argument.
+
+
+ 
+   # insert or update an arp table entry
+   ~/bin/netdisco-arpcli [-DQ] -i 10.1.4.1 -m 00:18:ff:2a:0e:dd
+
+   # using node_ip_l3device extension to record l3device
+   ~/bin/netdisco-arpcli [-DQ] -i 10.1.4.138 -m 00:18:ff:2a:0e:dd -l 10.1.4.1
+
